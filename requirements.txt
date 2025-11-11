@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+transformers
+torch
+requests
+jinja2
+semgrep
+pandas
+datasets
+scikit-learn
+tqdm

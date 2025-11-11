@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulnerability Scan Results</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: #fff;
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #374151;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    pre {
+      background-color: #111827;
+      color: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      max-height: 400px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    th {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .risk {
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: white;
+    }
+
+    .low {
+      background-color: #10b981; /* Green */
+    }
+    .medium {
+      background-color: #fbbf24; /* Yellow */
+    }
+    .high {
+      background-color: #ef4444; /* Red */
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    a.button {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    a.button:hover {
+      background-color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ Website Vulnerability Report</h1>
+  </header>
+
+  <div class="container">
+    <h2>🌐 Scanned URL</h2>
+    <p><strong>{{ url }}</strong></p>
+
+    <h2>⚙️ Semgrep Static Analysis</h2>
+    <pre>{{ semgrep_result }}</pre>
+
+    <h2>🤖 Machine Learning Predictions</h2>
+
+    {% if ml_results %}
+    <table>
+      <tr>
+        <th>Code Snippet (first 100 chars)</th>
+        <th>Vulnerability Probability</th>
+      </tr>
+      {% for res in ml_results %}
+      {% set prob = res.vuln_prob * 100 %}
+      {% if prob < 40 %}
+        {% set severity = "low" %}
+        {% set level = "🟢 Low Risk" %}
+      {% elif prob < 70 %}
+        {% set severity = "medium" %}
+        {% set level = "🟡 Medium Risk" %}
+      {% else %}
+        {% set severity = "high" %}
+        {% set level = "🔴 High Risk" %}
+      {% endif %}
+      <tr>
+        <td><code>{{ res.code }}</code></td>
+        <td><span class="risk {{ severity }}">{{ level }} ({{ "%.2f"|format(prob) }}%)</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p><em>No code snippets found to analyze.</em></p>
+    {% endif %}
+
+    <a href="/" class="button">← Scan Another Website</a>
+  </div>
+
+  <footer>
+    <p>Made with ❤️ using FastAPI & CodeBERT | AI Vulnerability Detector</p>
+  </footer>
+</body>
+</html>
