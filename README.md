@@ -1,32 +1,32 @@
+AI-Powered Vulnerability Detection System
 
-# 🛡️ AI-Powered Vulnerability Detection System
+This project is an AI-driven web vulnerability scanner that combines machine learning using CodeBERT and static code analysis using Semgrep to automatically detect potential vulnerabilities in website code.
 
-This project is an **AI-driven web vulnerability scanner** that combines **machine learning (CodeBERT)** and **static code analysis (Semgrep)** to detect potential vulnerabilities in website code automatically.
 
----
+Features
 
-## 🚀 Features
+FastAPI Web App – lightweight and high-performance backend
 
-✅ **FastAPI Web App** – lightweight, fast backend framework
-✅ **AI-based Vulnerability Detection** – fine-tuned CodeBERT model
-✅ **Static Analysis** – Semgrep auto rule-based scanning
-✅ **Beautiful UI** – glassmorphism design with responsive dashboard
-✅ **Detailed Results** – color-coded risk levels (Low / Medium / High)
+AI-based Vulnerability Detection – fine-tuned CodeBERT model
 
----
+Static Analysis – Semgrep rule-based scanning
 
-## 📁 Folder Structure
+Modern UI – glassmorphism design with responsive dashboard
 
-```
+Detailed Results – color-coded risk levels (Low / Medium / High)
+
+
+Folder Structure
+
 vuln_detector_project/
 │
 ├── app/
-│   ├── main.py                    # FastAPI backend
+│   ├── main.py
 │   ├── templates/
-│   │   ├── index.html             # Frontend homepage
-│   │   └── result.html            # Results dashboard
+│   │   ├── index.html
+│   │   └── result.html
 │
-├── fine_tuned_codebert/           # Trained model folder
+├── fine_tuned_codebert/
 │   ├── config.json
 │   ├── pytorch_model.bin
 │   ├── vocab.json
@@ -34,268 +34,208 @@ vuln_detector_project/
 │   ├── tokenizer_config.json
 │   └── special_tokens_map.json
 │
-├── requirements.txt               # Dependencies
-└── README.md                      # Documentation (this file)
-```
+├── requirements.txt
+└── README.md
 
----
 
-## 🧠 How It Works
+How It Works
 
-1. **User enters a website URL.**
-2. The app downloads the HTML content.
-3. **Semgrep** performs a static code scan on the HTML/JS.
-4. **CodeBERT ML model** analyzes extracted code snippets for potential vulnerabilities.
-5. The app displays:
+1. The user enters a website URL.
 
-   * Semgrep security warnings
-   * ML-predicted vulnerability probabilities (color coded by risk)
+2. The application downloads HTML content.
 
----
+3. Semgrep performs static code analysis on HTML/JavaScript.
 
-## ⚙️ Step 1 — Prerequisites
+4. CodeBERT analyzes extracted code snippets for vulnerabilities.
 
-Make sure you have installed:
+5. The system displays:
 
-* **Python 3.11+**
-* **pip** (Python package manager)
-* **Git** (optional, for cloning)
-* **Internet connection** (for Semgrep rules download)
+Semgrep findings
 
----
+ML-based vulnerability probabilities
 
-## 📦 Step 2 — Setup Instructions
 
-### 1️⃣ Clone or Create the Project
+Prerequisites
 
-If you already have the files, open the folder in VS Code or your IDE.
+Python 3.11 or higher
 
-Otherwise, clone manually:
+pip (Python package manager)
 
-```bash
-git clone https://github.com/yourusername/vuln_detector_project.git
+Git (optional)
+
+Internet connection (for Semgrep rules)
+
+
+
+Setup Instructions
+
+1. Clone or Create the Project
+
+git clone https://github.com/mouresh/vuln_detector_project.git
 cd vuln_detector_project
-```
 
----
 
-### 2️⃣ Create a Virtual Environment (Recommended)
 
-```bash
+2. Create a Virtual Environment
+
 python -m venv venv
-```
 
-Activate it:
+Activate:
 
-* **Windows:**
+Windows:
 
-  ```bash
-  venv\Scripts\activate
-  ```
-* **Linux/macOS:**
 
-  ```bash
-  source venv/bin/activate
-  ```
+venv\Scripts\activate
 
----
+Linux/macOS:
 
-### 3️⃣ Install Required Packages
 
-```bash
+source venv/bin/activate
+
+
+3. Install Dependencies
+
 pip install -r requirements.txt
-```
 
-Expected last lines should show successful installs like:
 
-```
-Successfully installed fastapi uvicorn torch transformers semgrep ...
-```
+4. Add Model Files
 
-If you get any “build” or “wheel” warnings, you can safely ignore most of them.
+Create a folder:
 
----
-
-## 🧩 Step 3 — Place the Model Files
-
-Inside your project folder, create a directory named:
-
-```
 fine_tuned_codebert/
-```
 
-and place these files inside it:
+Add:
 
-```
 config.json
+
 pytorch_model.bin
+
 vocab.json
+
 merges.txt
-special_tokens_map.json
+
 tokenizer_config.json
-```
 
-> ⚠️ If you trained your model in a notebook, copy these from the `output_dir` used during training.
+special_tokens_map.json
 
----
 
-## 🧠 Step 4 — Verify the App Structure
+5. Run the Application
 
-Ensure the paths look like this:
-
-```
-vuln_detector_project/
- ├─ app/
- │   ├─ main.py
- │   └─ templates/
- │       ├─ index.html
- │       └─ result.html
- ├─ fine_tuned_codebert/
- │   ├─ pytorch_model.bin
- │   └─ config.json
- └─ requirements.txt
-```
-
----
-
-## 🚀 Step 5 — Run the FastAPI Server
-
-From inside your project folder:
-
-```bash
 uvicorn app.main:app --reload
-```
 
-If `uvicorn` is not recognized, run:
+If needed:
 
-```bash
 python -m uvicorn app.main:app --reload
-```
 
-✅ You should see output like:
 
-```
-INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-```
+6. Open the Web App
 
----
+Visit:
 
-## 🌐 Step 6 — Open the Web App
+http://127.0.0.1:8000
 
-Open your browser and go to:
 
-👉 [http://127.0.0.1:8000](http://127.0.0.1:8000)
+Scanning Process
 
-You’ll see your **AI Vulnerability Scanner** homepage:
+1. Enter a website URL (e.g., https://example.com)
 
-* A glassmorphism card
-* An input box for the website URL
-* A “Start Scan” button with animation
 
----
+2. Click "Start Scan"
 
-## ⚡ Step 7 — Scan a Website
 
-1. Enter a website URL (like `https://example.com`)
-2. Click **Start Scan**
-3. Wait for results — the system will:
+3. The system performs:
 
-   * Run **Semgrep** to detect code pattern vulnerabilities
-   * Run **CodeBERT** to analyze risky code snippets
+Static analysis (Semgrep)
 
----
+ML-based vulnerability detection (CodeBERT)
 
-## 📊 Step 8 — View the Results
 
-You’ll be redirected to a stylish results page with:
+Results Overview
 
-| Section               | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| ⚙️ **Semgrep Report** | Displays static scan output (in a dark console-style box)       |
-| 🤖 **ML Predictions** | Shows extracted JS snippets and their vulnerability probability |
-| 🎨 **Color Codes**    | 🟢 Low Risk → 🟡 Medium Risk → 🔴 High Risk                     |
+Component	Description
+
+Semgrep Report	Displays static scan results
+ML Predictions	Shows vulnerability probability
+Risk Levels	Low / Medium / High
+
 
 Example:
 
-```
-Code Snippet (first 100 chars)    Vulnerability Probability
-<script>eval(input)</script>      🔴 High Risk (92.4%)
-```
+<script>eval(input)</script>   High Risk (92.4%)
 
----
 
-## ⚙️ Step 9 — Common Issues & Fixes
 
-| Problem                           | Fix                                                  |
-| --------------------------------- | ---------------------------------------------------- |
-| `UnicodeEncodeError: charmap`     | Fixed by enforcing UTF-8 in `main.py`                |
-| `ModuleNotFoundError: accelerate` | Run `pip install accelerate`                         |
-| `Uvicorn not recognized`          | Run `python -m uvicorn app.main:app --reload`        |
-| Model not loading                 | Ensure all model files are in `fine_tuned_codebert/` |
-| Blank Semgrep results             | Try `pip install semgrep --upgrade`                  |
+Common Issues and Fixes
 
----
+Problem	Solution
 
-## 🧰 Technologies Used
+UnicodeEncodeError	Use UTF-8 encoding in main.py
+ModuleNotFoundError: accelerate	pip install accelerate
+Uvicorn not recognized	Use python -m uvicorn
+Model not loading	Verify model files location
+No Semgrep results	Update Semgrep
 
-| Tool                        | Purpose                               |
-| --------------------------- | ------------------------------------- |
-| **FastAPI**                 | Web framework                         |
-| **Jinja2**                  | HTML templating                       |
-| **Transformers (CodeBERT)** | ML model for vulnerability prediction |
-| **PyTorch**                 | Deep learning backend                 |
-| **Semgrep**                 | Static code analyzer                  |
-| **Requests**                | Website content fetching              |
 
----
 
-## 🖌️ UI Highlights
+Technologies Used
 
-### 🌈 Home Page (`index.html`)
+FastAPI
 
-* Modern glassmorphism style
-* Gradient header
-* Animated dots simulating “scanning”
+Jinja2
 
-### 📊 Results Page (`result.html`)
+Transformers
 
-* Clean dashboard layout
-* Color-coded severity badges
-* Copyable code snippets
-* “Scan Another Website” button
+PyTorch
 
----
+Semgrep
 
-## 🧪 Example Demo Flow
+Requests
 
-1️⃣ Run FastAPI
-2️⃣ Visit: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-3️⃣ Enter URL → `https://example.com`
-4️⃣ Click **Start Scan**
-5️⃣ View results:
 
-```
-⚙️ Semgrep Report:
-No findings detected.
+UI Overview
 
-🤖 ML Model Predictions:
-function validateInput() {...}      🟢 Low Risk (12.45%)
-eval(userInput)                     🔴 High Risk (92.11%)
-```
+Home Page
 
----
+Glassmorphism design
 
-## 🧾 License
+Gradient header
 
-This project is free for educational and research purposes.
-You may use and modify it under the **MIT License**.
+Input field for URL
 
----
 
-## 👨‍💻 Author
+Results Page
+
+Dashboard layout
+
+Risk indicators
+
+Code snippets display
+
+Option to scan another website
+
+
+Example Flow
+
+1. Run FastAPI
+
+
+2. Open browser at http://127.0.0.1:8000
+
+
+3. Enter URL
+
+
+4. Start scan
+
+
+5. View results
+
+License
+
+This project is licensed under the MIT License for educational and research use.
+
+Author
 
 Gandhodi Mouresh
 B.Tech CSE (Cybersecurity) — MITS
-
-> Building smarter, AI-powered security tools 🧠🔐
 
